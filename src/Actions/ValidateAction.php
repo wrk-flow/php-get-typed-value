@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue\Actions;
 
@@ -26,6 +24,7 @@ class ValidateAction
         } elseif (is_string($value) || is_numeric($value)) {
             // Length does not need to be exact (no need for ext-mbstring)
             $valueForLog = (string) $value;
+
             if (strlen($valueForLog) > self::MaxStringLength) {
                 $valueForLog = substr($valueForLog, 0, self::MaxStringLength - 3) . '...';
             }

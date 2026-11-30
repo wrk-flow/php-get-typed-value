@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue;
 
@@ -551,6 +549,7 @@ class GetValue
         $attributes = $value->attributes() ?? new SimpleXMLElement('<root/>');
 
         $parentKey = '@attributes';
+
         if (is_array($key)) {
             $parentKey = $key + [$parentKey];
         } elseif (is_string($key)) {
@@ -616,6 +615,7 @@ class GetValue
     public function makeData(mixed $value, string $key): ?AbstractData
     {
         $data = null;
+
         if (is_array($value)) {
             $data = new ArrayData($value, $this->data->getKey($key));
         } elseif ($value instanceof SimpleXMLElement) {

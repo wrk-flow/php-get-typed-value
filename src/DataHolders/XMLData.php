@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue\DataHolders;
 
@@ -37,9 +35,11 @@ class XMLData extends AbstractData
 
             if (count($prefixPath) === 2) {
                 $element = $element->children(namespaceOrPrefix: $prefixPath[0], isPrefix: true);
-                if ($element === null) {
+
+                if (! $element instanceof SimpleXMLElement) {
                     return null;
                 }
+
                 // When chaining multiple namespaces
                 // we cant call $element->children(), children
                 // will be called with next segment.
@@ -49,9 +49,11 @@ class XMLData extends AbstractData
                 // We need to be able to access children in a namespace
                 // -> get all of them, so we can use $element->{'KEY'}
                 $element = $element->children();
-                if ($element === null) {
+
+                if (! $element instanceof SimpleXMLElement) {
                     return null;
                 }
+
                 $previousSegmentWasPrefix = false;
             }
 
@@ -83,18 +85,23 @@ class XMLData extends AbstractData
             if ($value->count() === 0) {
                 return null;
             }
+
             return $value;
         }
+
         if ($valueType === ValueType::XMLAttributes) {
             return $value;
         }
+
         if ($valueType === ValueType::Array) {
             $return = [];
             foreach ($value as $val) {
                 $return[] = $val;
             }
+
             return $return;
         }
+
         if ($value->count() !== 0) {
             return (string) $value;
         }

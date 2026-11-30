@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue\DataHolders;
 
@@ -25,6 +23,7 @@ class XMLAttributesData extends AbstractData
         if (is_array($key)) {
             throw new AttributesDotNotationException(implode('.', $key));
         }
+
         if (str_contains($key, '.')) {
             throw new AttributesDotNotationException($key);
         }

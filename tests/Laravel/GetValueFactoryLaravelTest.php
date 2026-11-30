@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Laravel;
 
@@ -63,6 +61,7 @@ class GetValueFactoryLaravelTest extends TestCase
         $request->validate([
             'test' => 'string',
         ]);
+
         return $request;
     }
 }

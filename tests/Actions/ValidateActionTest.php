@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Actions;
 
@@ -43,6 +41,7 @@ class ValidateActionTest extends TestCase
     public function testConvertsValuesToHumanDescription(mixed $value, string $expectedValueMessage): void
     {
         $action = new ValidateAction(new CustomExceptionBuilder());
+
         try {
             $action->execute([new TestRule()], $value, 'test');
         } catch (Exception $exception) {

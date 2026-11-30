@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Transformers;
 
@@ -60,7 +58,7 @@ final class ArrayItemGetterTransformerTest extends AbstractTransformerTestCase
     
 </root>
 CODE_SAMPLE
-,
+            ,
         )));
 
         $expectedKeys = ['names.0', 'names.1'];
