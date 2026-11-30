@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\DataHolders;
 
@@ -35,7 +33,7 @@ class XMLDataTest extends TestCase
                 </items>
             </root>
             CODE_SAMPLE
-,
+            ,
         );
         $this->data = new XMLData($this->simpleXMLElement);
     }

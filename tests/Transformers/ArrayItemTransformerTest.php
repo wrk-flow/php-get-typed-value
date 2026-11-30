@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Transformers;
 
@@ -23,9 +21,11 @@ class ArrayItemTransformerTest extends AbstractTransformerTestCase
             if (is_string($value) === false) {
                 throw new ValidationFailedException($key, 'expecting string');
             }
+
             if ($value === '') {
                 return null;
             }
+
             return explode(' ', $value);
         });
 
@@ -50,9 +50,11 @@ class ArrayItemTransformerTest extends AbstractTransformerTestCase
             if (is_string($value) === false) {
                 throw new ValidationFailedException($key, 'expecting string');
             }
+
             if ($value === '') {
                 return null;
             }
+
             return explode(' ', $value);
         }, ignoreNullResult: false);
 

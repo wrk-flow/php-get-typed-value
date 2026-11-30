@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests;
 
@@ -86,6 +84,7 @@ class GetValueArrayDataStrategyTest extends AbstractArrayTestCase
     public static function invalidStrategyValues(): array
     {
         $xml = new SimpleXMLElement('<root />');
+
         return [
             'expects to raise error for non int/float/string on int value' => [
                 1, [
@@ -136,12 +135,14 @@ class GetValueArrayDataStrategyTest extends AbstractArrayTestCase
             if ($expectedResultValue === null) {
                 $result = $closure($type, $getValue);
                 $this->assertEquals(null, $result);
+
                 continue;
             }
 
             if (array_key_exists($type, $expectedResultValue)) {
                 $result = $closure($type, $getValue);
                 $this->assertEquals($expectedResultValue[$type], $result);
+
                 continue;
             }
 
@@ -154,12 +155,15 @@ class GetValueArrayDataStrategyTest extends AbstractArrayTestCase
                     'Given value is not array for key <array>',
                     $notSupportedDataException->getMessage(),
                 );
+
                 continue;
             } catch (NotXMLException $notxmlException) {
                 $this->assertEquals('Given value is not a XML <xml>', $notxmlException->getMessage());
+
                 continue;
             } catch (Exception $exception) {
                 $this->assertStringContainsString('Failed to parse time string', $exception->getMessage());
+
                 continue;
             }
 

@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Transformers;
 
@@ -26,6 +24,7 @@ class ArrayTransformerTest extends AbstractTransformerTestCase
                 if (is_string($item) === false) {
                     throw new LogicException('The array item must be a string.');
                 }
+
                 $strings[] = $item;
             }
 

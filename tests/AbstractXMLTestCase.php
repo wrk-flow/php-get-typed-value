@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests;
 
@@ -42,7 +40,7 @@ abstract class AbstractXMLTestCase extends TestCase
                 </object>
             </root>
             CODE_SAMPLE
-,
+            ,
         ));
 
         $this->data = new GetValue($this->xmlData);

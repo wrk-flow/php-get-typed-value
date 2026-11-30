@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue\Transformers;
 
@@ -24,6 +22,7 @@ class TransformToBool implements TransformerContract
         if (in_array($value, ['true', true, '1', 1, 'yes'], true)) {
             return true;
         }
+
         if (in_array($value, ['false', false, '0', 0, 'no'], true)) {
             return false;
         }

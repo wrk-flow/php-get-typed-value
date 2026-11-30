@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValue\Builders;
 
@@ -35,6 +33,7 @@ class ExceptionBuilder implements ExceptionBuilderContract
         $shortClassName = end($classNameParts);
 
         $valueMessage = $value === null ? '' : (' with value <' . $value . '>');
+
         return new ValidationFailedException($key, $shortClassName . ' failed' . $valueMessage);
     }
 

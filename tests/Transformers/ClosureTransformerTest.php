@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Wrkflow\GetValueTests\Transformers;
 
@@ -126,6 +124,7 @@ class ClosureTransformerTest extends AbstractTransformerTestCase
             }
 
             $this->assertEquals('test', $key, 'Key does not match up');
+
             return md5($value);
         };
     }
